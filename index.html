@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com; frame-src https://*.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Teacher Finance</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="login" class="login">
+  <div class="login-card">
+    <img src="icon-192.png" alt="" width="72" height="72">
+    <h1>Teacher Finance</h1>
+    <p>Private app. Only the owner can sign in.</p>
+    <button id="signin" class="btn primary wide">Sign in with Google</button>
+    <p id="loginMsg" class="error" role="alert"></p>
+  </div>
+</section>
+<div id="app" hidden>
+  <header class="topbar">
+    <button id="menuBtn" class="icon-btn" aria-label="Open menu">&#9776;</button>
+    <strong id="title">Dashboard</strong>
+    <button id="hideBtn" class="btn small">Hide amounts</button>
+  </header>
+  <aside id="sidebar">
+    <div class="brand"><img src="icon-192.png" alt="" width="36" height="36"> Teacher Finance</div>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <button id="backupBtn" class="btn wide">Download backup</button>
+      <button id="signout" class="btn wide">Sign out</button>
+    </div>
+  </aside>
+  <div id="shade"></div>
+  <main id="view"></main>
+</div>
+<div id="privacy">Locked view</div>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
