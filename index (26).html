@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-SRGBcXxmQgtetNPkeMQu8E7OuEfg0SsOrjZzO7t/VF8=' https://www.gstatic.com https://apis.google.com; style-src 'sha256-FYuJyetW9yWbLhXveiHRO58wpfb22D41ZYyEL4Rzgnk='; img-src 'self' data:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com; frame-src https://*.firebaseapp.com https://accounts.google.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Teacher Finance</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--brand:#4f46e5;--good:#047857;--bad:#b91c1c;--warn:#b45309;--side:#14163a;--side2:#22265a;--field:#fff;--accent:#f5c451;--on:#fff}
+[data-theme=emerald]{--bg:#f2f6f4;--ink:#0c231d;--muted:#557068;--line:#d8e5df;--brand:#0f766e;--side:#062c24;--side2:#0d4236;--accent:#d9b45b}
+[data-theme=navy]{--bg:#f4f5f8;--ink:#0b1f3a;--muted:#5b6780;--line:#dde1ea;--brand:#1d4e89;--side:#0b1f3a;--side2:#17335a;--accent:#d4a52c}
+[data-theme=burgundy]{--bg:#f8f4f5;--ink:#2c1119;--muted:#775b63;--line:#eadde0;--brand:#8b1e3f;--side:#3b0d1e;--side2:#571a30;--accent:#e0b07a}
+[data-theme=graphite]{--bg:#0e1116;--card:#171c24;--ink:#e8ecf2;--muted:#98a3b3;--line:#2a323e;--brand:#3b6fd8;--side:#090b0f;--side2:#1b212b;--field:#11151c;--accent:#7aa7ff;--good:#4ade80;--bad:#f87171;--warn:#fbbf24;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,Segoe UI,Roboto,sans-serif;touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+input,select,textarea{-webkit-user-select:text;user-select:text;font:inherit;font-size:16px;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink)}
+input[type=checkbox]{width:auto}
+label{display:block;font-size:13px;color:var(--muted)}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,var(--side),var(--side2))}
+.login-card{background:var(--card);border-radius:20px;padding:32px;width:min(380px,100%);text-align:center}
+.btn{border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.small{padding:5px 10px;font-size:13px}
+.btn.danger{color:var(--bad)}
+.wide{width:100%}
+.icon-btn{background:none;border:0;color:inherit;font-size:24px;cursor:pointer}
+#sidebar{position:fixed;inset:0 auto 0 0;width:250px;background:var(--side);color:#e2e8f0;display:flex;flex-direction:column;padding:16px;padding-top:max(16px,env(safe-area-inset-top));overflow:auto;z-index:20}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;margin-bottom:20px}
+#nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#cbd5e1;padding:12px;border-radius:10px;font:inherit;cursor:pointer}
+#nav button.active{background:var(--brand);color:#fff}
+.side-foot{margin-top:auto;display:grid;gap:8px}
+.side-foot .btn,.side-foot select{background:var(--side2);border-color:#ffffff26;color:#f1f5f9}
+.topbar{position:sticky;top:0;z-index:10;display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));margin-left:250px}
+#menuBtn{display:none}
+main{margin-left:250px;padding:20px;max-width:1350px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card>span{display:block;color:var(--muted);font-size:13px}
+.card b{font-size:21px}
+.panel{margin-bottom:16px}
+.panel h2{margin:0 0 12px;font-size:17px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:600}
+.badge{padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.paid{background:#d1fae5;color:var(--good)}
+.pending{background:#fef3c7;color:var(--warn)}
+.good{color:var(--good)}.bad,.error{color:var(--bad)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.filters label{min-width:170px}
+.muted{color:var(--muted)}
+body.hide-money .money{filter:blur(7px)}
+#privacy{display:none;position:fixed;inset:0;background:#0f172a;color:#94a3b8;place-items:center;z-index:100}
+body.covered #privacy{display:grid}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:90;max-width:90vw}
+#shade{display:none}
+@media (max-width:820px){
+  #sidebar{transform:translateX(-100%);transition:transform .2s}
+  body.menu #sidebar{transform:none}
+  body.menu #shade{display:block;position:fixed;inset:0;background:#0007;z-index:15}
+  .topbar,main{margin-left:0}
+  #menuBtn{display:block}
+  main{padding:12px}
+}
+@media print{body{display:none}}
+
+.login-card{border-top:5px solid var(--accent);box-shadow:0 24px 60px #0006}
+.login-card select{margin-top:8px}
+#nav button.active{box-shadow:inset 4px 0 0 var(--accent)}
+.brand{padding-bottom:14px;border-bottom:1px solid #ffffff1f}
+.cards .card{border-top:3px solid var(--brand)}
+.card b{font-variant-numeric:tabular-nums}
+td{font-variant-numeric:tabular-nums}
+.panel h2{padding-bottom:8px;border-bottom:1px solid var(--line)}
+tbody tr:hover{background:color-mix(in srgb,var(--brand) 7%,transparent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[data-theme=graphite] .paid{background:#063d2c}
+[data-theme=graphite] .pending{background:#422d06}
+</style>
+</head>
+<body>
+<section id="login" class="login">
+  <div class="login-card">
+    <img src="icon-192.png" alt="" width="72" height="72">
+    <h1>Teacher Finance</h1>
+    <p>Private app. Only the owner can sign in.</p>
+    <button id="signin" class="btn primary wide">Sign in with Google</button>
+    <label>Theme<select class="theme-pick"></select></label>
+    <p id="loginMsg" class="error" role="alert"></p>
+  </div>
+</section>
+<div id="app" hidden>
+  <header class="topbar">
+    <button id="menuBtn" class="icon-btn" aria-label="Open menu">&#9776;</button>
+    <strong id="title">Dashboard</strong>
+    <button id="hideBtn" class="btn small">Hide amounts</button>
+  </header>
+  <aside id="sidebar">
+    <div class="brand"><img src="icon-192.png" alt="" width="36" height="36"> Teacher Finance</div>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <select class="theme-pick" aria-label="Theme"></select>
+      <button id="backupBtn" class="btn wide">Download backup</button>
+      <button id="signout" class="btn wide">Sign out</button>
+    </div>
+  </aside>
+  <div id="shade"></div>
+  <main id="view"></main>
+</div>
+<div id="privacy">Locked view</div>
+<div id="toast" role="status"></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, setPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, getDocs, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyDAEFkXmas0vwrTMwVOvfZuf0elTxTls20",
+  authDomain: "abraraccounts.firebaseapp.com",
+  projectId: "abraraccounts",
+  storageBucket: "abraraccounts.firebasestorage.app",
+  messagingSenderId: "873290510022",
+  appId: "1:873290510022:web:d1724e5caaa4978469f1c7",
+  measurementId: "G-JRJH4E5RYX"
+};
+const CURRENCY = "Rs.";
+const AUTO_LOCK_MINUTES = 10;
+
+const fb = initializeApp(firebaseConfig);
+const auth = getAuth(fb);
+const db = getFirestore(fb);
+const NAMES = ["colleges", "sessions", "fees", "expenses", "loans", "cards"];
+const PAGES = { dashboard: "Dashboard", colleges: "Colleges", hours: "Teaching Hours", payments: "Payments", expenses: "Expenses", loans: "Personal Loans", cards: "Credit Cards" };
+const data = {};
+let unsubs = [], page = "dashboard", editing = null, month = today().slice(0, 7), fCollege = "";
+
+const $ = s => document.querySelector(s);
+const col = n => collection(db, "owner", "data", n);
+const ref = (n, id) => doc(db, "owner", "data", n, id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const num = v => Number(v) || 0;
+const round = v => Math.round(v * 100) / 100;
+const money = v => `<span class="money">${esc(CURRENCY)} ${num(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>`;
+const sum = (list, f) => round(list.reduce((a, x) => a + num(f(x)), 0));
+function today() { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+const dayName = d => new Date(d + "T00:00:00").toLocaleDateString("en-US", { weekday: "long" });
+const college = id => data.colleges?.find(c => c.id === id);
+const cname = id => college(id)?.name ?? "(deleted)";
+const badge = p => `<span class="badge ${p ? "paid" : "pending"}">${p ? "PAID" : "PENDING"}</span>`;
+function toast(t) { const el = $("#toast"); el.textContent = t; el.style.display = "block"; clearTimeout(el.t); el.t = setTimeout(() => el.style.display = "none", 3500); }
+// Writes are not awaited by the screen, so report failures here.
+const run = p => p.catch(e => toast("Not saved: " + e.message));
+
+/* ---------- money calculations ---------- */
+function monthsBetween(a, b) {
+  const out = []; let [y, m] = a.split("-").map(Number);
+  while (`${y}-${String(m).padStart(2, "0")}` <= b) {
+    out.push(`${y}-${String(m).padStart(2, "0")}`);
+    if (++m > 12) { m = 1; y++; }
+  }
+  return out;
+}
+// Every amount a college owes: one per hourly class, one per month for monthly colleges.
+function dues() {
+  const hourly = data.sessions.filter(s => s.type === "hourly").map(s => ({
+    key: "s:" + s.id, id: s.id, kind: "session", collegeId: s.collegeId, month: s.date.slice(0, 7),
+    label: `${s.date} ${s.from}-${s.to} ${s.className}`, amount: s.amount, paid: !!s.paid, paidOn: s.paidOn
+  }));
+  const fees = [];
+  const now = today().slice(0, 7);
+  const listed = new Set();
+  for (const c of data.colleges.filter(c => c.type === "monthly")) {
+    const end = c.endMonth && c.endMonth < now ? c.endMonth : now;
+    for (const m of monthsBetween(c.startMonth, end)) {
+      const id = `${c.id}_${m}`, f = data.fees.find(x => x.id === id);
+      listed.add(id);
+      fees.push({ key: "f:" + id, id, kind: "fee", collegeId: c.id, month: m, label: "Monthly fee " + m,
+        amount: f?.paid ? f.amount : c.rate, paid: !!f?.paid, paidOn: f?.paidOn });
+    }
+  }
+  // Keep paid records visible even if the college was later edited.
+  for (const f of data.fees.filter(f => f.paid && !listed.has(f.id)))
+    fees.push({ key: "f:" + f.id, id: f.id, kind: "fee", collegeId: f.collegeId, month: f.month, label: "Monthly fee " + f.month, amount: f.amount, paid: true, paidOn: f.paidOn });
+  return [...hourly, ...fees].sort((a, b) => b.month.localeCompare(a.month) || a.label.localeCompare(b.label));
+}
+function setPaid(d, paid) {
+  const paidOn = paid ? today() : "";
+  if (d.kind === "session") return updateDoc(ref("sessions", d.id), { paid, paidOn });
+  return setDoc(ref("fees", d.id), { collegeId: d.collegeId, month: d.month, amount: d.amount, paid, paidOn });
+}
+
+/* ---------- reusable pieces ---------- */
+const field = (label, name, type = "text", value = "", extra = "") =>
+  `<label>${label}<input name="${name}" type="${type}" value="${esc(value)}" ${extra}></label>`;
+const select = (label, name, options, value, extra = "") =>
+  `<label>${label}<select name="${name}" ${extra}>${options.map(([v, t]) => `<option value="${esc(v)}" ${v === value ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
+const form = (title, body) => `<div class="panel"><h2>${editing ? "Edit" : "Add"} ${title}</h2><form id="form">${body}
+  <button class="btn primary">${editing ? "Save changes" : "Add"}</button>${editing ? '<button type="button" class="btn" data-act="cancel">Cancel</button>' : ""}</form></div>`;
+const table = (heads, rows) => `<div class="panel table-wrap">${rows.length
+  ? `<table><thead><tr>${heads.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`
+  : '<p class="muted">Nothing here yet.</p>'}</div>`;
+const actions = id => `<button class="btn small" data-act="edit" data-id="${id}">Edit</button> <button class="btn small danger" data-act="del" data-id="${id}">Delete</button>`;
+const cards = list => `<div class="cards">${list.map(([t, v, cls = ""]) => `<div class="card"><span>${t}</span><b class="${cls}">${v}</b></div>`).join("")}</div>`;
+const filters = withCollege => `<div class="filters">
+  <label>Month (clear for all time)<input type="month" id="fMonth" value="${month}"></label>
+  ${withCollege ? select("College", "fc", [["", "All colleges"], ...data.colleges.map(c => [c.id, c.name])], fCollege, 'id="fCollege"') : ""}</div>`;
+const inMonth = d => !month || d.startsWith(month);
+
+/* ---------- pages ---------- */
+const views = {
+  dashboard() {
+    const d = dues().filter(x => inMonth(x.month));
+    const received = sum(d.filter(x => x.paid), x => x.amount);
+    const pending = sum(d.filter(x => !x.paid), x => x.amount);
+    const spent = sum(data.expenses.filter(e => inMonth(e.date)), e => e.amount);
+    const net = round(received - spent);
+    const hrs = sum(data.sessions.filter(s => inMonth(s.date)), s => s.hours);
+    return filters(false) + cards([["Received from colleges", money(received), "good"], ["Pending from colleges", money(pending)], ["Expenses", money(spent), "bad"],
+      ["Net total (received - expenses)", money(net), net < 0 ? "bad" : "good"], ["Teaching hours", hrs]]) +
+      table(["College", "Type", "Hours", "Received", "Pending"], data.colleges.map(c => {
+        const x = d.filter(y => y.collegeId === c.id);
+        return [esc(c.name), c.type, sum(data.sessions.filter(s => s.collegeId === c.id && inMonth(s.date)), s => s.hours),
+          money(sum(x.filter(y => y.paid), y => y.amount)), money(sum(x.filter(y => !y.paid), y => y.amount))];
+      }));
+  },
+  colleges() {
+    const e = data.colleges.find(x => x.id === editing) || {};
+    return form("college",
+      field("College name", "name", "text", e.name, "required maxlength=100") +
+      select("Payment type", "type", [["hourly", "Per hour"], ["monthly", "Monthly"]], e.type || "hourly") +
+      field("Rate per hour, or monthly fee", "rate", "number", e.rate, "required min=0 step=0.01") +
+      field("Start month (monthly only)", "startMonth", "month", e.startMonth || today().slice(0, 7), "required") +
+      field("Last month (if you stopped)", "endMonth", "month", e.endMonth)) +
+      table(["College", "Type", "Rate / fee", "From", "To", ""], data.colleges.map(c =>
+        [esc(c.name), c.type, money(c.rate), esc(c.startMonth), esc(c.endMonth || "-"), actions(c.id)]));
+  },
+  hours() {
+    if (!data.colleges.length) return '<div class="panel">Add a college first (menu &gt; Colleges).</div>';
+    const e = data.sessions.find(x => x.id === editing) || {};
+    const c = college(e.collegeId) || college(fCollege) || data.colleges[0];
+    const list = data.sessions.filter(s => inMonth(s.date) && (!fCollege || s.collegeId === fCollege))
+      .sort((a, b) => (b.date + b.from).localeCompare(a.date + a.from));
+    return form("class",
+      select("College", "collegeId", data.colleges.map(x => [x.id, x.name]), c.id, 'id="sCollege"') +
+      field("Date", "date", "date", e.date || today(), "required") +
+      field("Day", "day", "text", dayName(e.date || today()), "readonly tabindex=-1") +
+      field("Time from", "from", "time", e.from, "required") +
+      field("Time to", "to", "time", e.to, "required") +
+      field("Class / subject", "className", "text", e.className, "required maxlength=100") +
+      field("Grade", "grade", "text", e.grade, "required maxlength=30") +
+      field("Per hour charge (hourly only)", "rate", "number", e.rate ?? (c.type === "hourly" ? c.rate : 0), "required min=0 step=0.01")) +
+      filters(true) + cards([["Total hours", sum(list, s => s.hours)], ["Hourly class amount", money(sum(list, s => s.amount))]]) +
+      table(["Date", "Day", "Time", "College", "Class", "Grade", "Hours", "Per hour", "Amount", "Status", ""], list.map(s => [
+        esc(s.date), dayName(s.date), `${esc(s.from)} - ${esc(s.to)}`, esc(cname(s.collegeId)), esc(s.className), esc(s.grade), s.hours,
+        s.type === "hourly" ? money(s.rate) : "-", s.type === "hourly" ? money(s.amount) : "Monthly fee",
+        s.type === "hourly" ? badge(s.paid) : "-", actions(s.id)]));
+  },
+  payments() {
+    const list = dues().filter(x => inMonth(x.month) && (!fCollege || x.collegeId === fCollege));
+    const open = list.filter(x => !x.paid);
+    return filters(true) + cards([["Paid", money(sum(list.filter(x => x.paid), x => x.amount)), "good"], ["Pending", money(sum(open, x => x.amount))]]) +
+      (fCollege && open.length ? `<p><button class="btn primary" data-act="payall">Mark all ${open.length} shown as paid</button></p>` : "") +
+      table(["College", "Details", "Amount", "Status", "Paid on", ""], list.map(x => [esc(cname(x.collegeId)), esc(x.label), money(x.amount), badge(x.paid), esc(x.paidOn || "-"),
+        `<button class="btn small" data-act="pay" data-id="${esc(x.key)}">${x.paid ? "Undo (pending)" : "Mark as paid"}</button>`]));
+  },
+  expenses() {
+    const e = data.expenses.find(x => x.id === editing) || {};
+    const list = data.expenses.filter(x => inMonth(x.date)).sort((a, b) => b.date.localeCompare(a.date));
+    return form("expense",
+      field("Date", "date", "date", e.date || today(), "required") +
+      field("Amount", "amount", "number", e.amount, "required min=0 step=0.01") +
+      select("Category", "category", ["Transport", "Food", "Bills", "Rent", "Materials", "Health", "Family", "Other"].map(x => [x, x]), e.category || "Transport") +
+      field("Why / reason", "reason", "text", e.reason, "required maxlength=200")) +
+      filters(false) + cards([["Total expenses", money(sum(list, x => x.amount)), "bad"]]) +
+      table(["Date", "Category", "Reason", "Amount", ""], list.map(x => [esc(x.date), esc(x.category), esc(x.reason), money(x.amount), actions(x.id)]));
+  },
+  loans() {
+    const e = data.loans.find(x => x.id === editing) || {};
+    return form("loan",
+      field("Loan from / name", "name", "text", e.name, "required maxlength=100") +
+      field("Total loan amount", "total", "number", e.total, "required min=0 step=0.01") +
+      field("Already paid back", "repaid", "number", e.repaid ?? 0, "required min=0 step=0.01") +
+      field("Note", "note", "text", e.note, "maxlength=200")) +
+      cards([["Total loans", money(sum(data.loans, x => x.total))], ["Still to pay", money(sum(data.loans, x => x.total - x.repaid)), "bad"]]) +
+      table(["Name", "Total", "Paid back", "Balance", "Note", ""], data.loans.map(x => [esc(x.name), money(x.total), money(x.repaid), money(x.total - x.repaid), esc(x.note), actions(x.id)]));
+  },
+  cards() {
+    const e = data.cards.find(x => x.id === editing) || {};
+    return form("credit card",
+      field("Bank", "bank", "text", e.bank, "required maxlength=60") +
+      field("Last 4 digits only", "last4", "text", e.last4, 'inputmode="numeric" pattern="[0-9]{4}" maxlength=4') +
+      field("Card limit", "limit", "number", e.limit, "required min=0 step=0.01") +
+      field("Amount due now", "due", "number", e.due, "required min=0 step=0.01") +
+      field("Minimum payment", "minimum", "number", e.minimum ?? 0, "required min=0 step=0.01") +
+      field("Due date", "dueDate", "date", e.dueDate, "required")) +
+      cards([["Total due", money(sum(data.cards, x => x.due)), "bad"], ["Total limit", money(sum(data.cards, x => x.limit))]]) +
+      table(["Bank", "Card", "Limit", "Due", "Minimum", "Available", "Due date", "Status", ""], data.cards.map(x => [esc(x.bank), x.last4 ? "**** " + esc(x.last4) : "-",
+        money(x.limit), money(x.due), money(x.minimum), money(x.limit - x.due), esc(x.dueDate),
+        x.due <= 0 ? badge(true) : x.dueDate < today() ? '<span class="bad"><b>OVERDUE</b></span>' : badge(false), actions(x.id)]));
+  }
+};
+const STORE = { colleges: "colleges", hours: "sessions", expenses: "expenses", loans: "loans", cards: "cards" };
+
+function render() {
+  if (NAMES.some(n => !data[n])) return;
+  // Keep what is being typed if the screen refreshes.
+  const old = $("#form");
+  const draft = old?.dataset.page === page + editing ? [...new FormData(old)] : null;
+  $("#title").textContent = PAGES[page];
+  $("#nav").innerHTML = Object.entries(PAGES).map(([k, v]) => `<button data-page="${k}" class="${k === page ? "active" : ""}">${v}</button>`).join("");
+  $("#view").innerHTML = views[page]();
+  const f = $("#form");
+  if (f) { f.dataset.page = page + editing; draft?.forEach(([k, v]) => { if (f.elements[k]) f.elements[k].value = v; }); }
+}
+
+function save(values) {
+  const name = STORE[page];
+  const v = Object.fromEntries(Object.entries(values).map(([k, x]) => [k, x.trim()]));
+  for (const k of ["rate", "amount", "total", "repaid", "limit", "due", "minimum"]) if (k in v) v[k] = num(v[k]);
+  if (name === "sessions") {
+    const mins = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+    const length = mins(v.to) - mins(v.from);
+    if (length <= 0) return toast("'Time to' must be later than 'Time from'.");
+    const old = data.sessions.find(x => x.id === editing);
+    delete v.day;
+    v.type = old && old.collegeId === v.collegeId ? old.type : college(v.collegeId).type;
+    v.hours = round(length / 60);
+    v.amount = v.type === "hourly" ? round(length / 60 * v.rate) : 0;
+    v.paid = old?.paid ?? false;
+    v.paidOn = old?.paidOn ?? "";
+  }
+  if (name === "colleges" && v.endMonth && v.endMonth < v.startMonth) return toast("Last month is before start month.");
+  const id = editing;
+  editing = null;
+  $("#form").dataset.page = "";
+  run(id ? setDoc(ref(name, id), v) : addDoc(col(name), v));
+  toast("Saved");
+}
+
+/* ---------- events ---------- */
+document.addEventListener("submit", e => { e.preventDefault(); save(Object.fromEntries(new FormData(e.target))); });
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.id === "fMonth") { month = t.value; render(); }
+  if (t.id === "fCollege") { fCollege = t.value; render(); }
+  if (t.id === "sCollege") { const c = college(t.value); t.form.elements.rate.value = c.type === "hourly" ? c.rate : 0; }
+  if (t.name === "date" && t.form?.elements.day && t.value) t.form.elements.day.value = dayName(t.value);
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (e.target.id === "shade") document.body.classList.remove("menu");
+  if (!b) return;
+  if (b.id === "menuBtn") document.body.classList.toggle("menu");
+  if (b.id === "hideBtn") b.textContent = document.body.classList.toggle("hide-money") ? "Show amounts" : "Hide amounts";
+  if (b.id === "signout") signOut(auth);
+  if (b.id === "backupBtn") backup();
+  if (b.dataset.page) { page = b.dataset.page; editing = null; fCollege = ""; document.body.classList.remove("menu"); render(); scrollTo(0, 0); }
+  const { act, id } = b.dataset;
+  if (act === "cancel") { editing = null; render(); }
+  if (act === "edit") { editing = id; render(); scrollTo(0, 0); }
+  if (act === "pay") { const d = dues().find(x => x.key === id); run(setPaid(d, !d.paid)); }
+  if (act === "payall") {
+    const list = dues().filter(x => !x.paid && inMonth(x.month) && x.collegeId === fCollege);
+    if (confirm(`Mark ${list.length} payment(s) as paid?`)) list.forEach(d => run(setPaid(d, true)));
+  }
+  if (act === "del") remove(STORE[page], id);
+});
+function remove(name, id) {
+  if (name === "colleges" && (data.sessions.some(s => s.collegeId === id) || data.fees.some(f => f.collegeId === id)))
+    return toast("This college has records. Set its 'Last month' instead of deleting.");
+  if (confirm("Delete this record? This cannot be undone.")) { if (editing === id) editing = null; run(deleteDoc(ref(name, id))); }
+}
+function backup() {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+  a.download = `teacher-backup-${today()}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+/* ---------- login ---------- */
+$("#signin").addEventListener("click", async () => {
+  $("#loginMsg").textContent = "";
+  try {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    // Persistence is set at start-up so the popup opens directly from the tap.
+    await signInWithPopup(auth, provider);
+  } catch (e) { $("#loginMsg").textContent = "Sign-in failed: " + (e.code || e.message); }
+});
+setPersistence(auth, browserSessionPersistence);
+
+function stop() {
+  unsubs.forEach(u => u()); unsubs = [];
+  NAMES.forEach(n => delete data[n]);
+  editing = null; page = "dashboard";
+  $("#view").innerHTML = "";
+  $("#app").hidden = true;
+  $("#login").hidden = false;
+  document.body.classList.remove("menu");
+}
+onAuthStateChanged(auth, async user => {
+  stop();
+  if (!user) return;
+  try { await getDocs(col("colleges")); } // the database rules decide who the owner is
+  catch (e) {
+    $("#loginMsg").textContent = e.code === "permission-denied" ? "Access denied. This app belongs to another account." : "Cannot connect. Check your internet and try again.";
+    return signOut(auth);
+  }
+  $("#loginMsg").textContent = "";
+  $("#login").hidden = true;
+  $("#app").hidden = false;
+  unsubs = NAMES.map(n => onSnapshot(col(n), snap => { data[n] = snap.docs.map(d => ({ ...d.data(), id: d.id })); render(); },
+    e => toast("Error: " + e.message)));
+  resetIdle();
+});
+
+/* ---------- privacy protections ---------- */
+let idle, last = Date.now();
+function resetIdle() {
+  last = Date.now();
+  clearTimeout(idle);
+  idle = setTimeout(() => auth.currentUser && signOut(auth), AUTO_LOCK_MINUTES * 60000);
+}
+["pointerdown", "keydown", "scroll"].forEach(n => addEventListener(n, () => { if (Date.now() - last < AUTO_LOCK_MINUTES * 60000) resetIdle(); }, { passive: true }));
+const cover = on => document.body.classList.toggle("covered", on && !$("#app").hidden);
+addEventListener("blur", () => cover(true));
+addEventListener("focus", () => cover(false));
+document.addEventListener("visibilitychange", () => {
+  cover(document.hidden);
+  // Phones pause timers in the background, so check the time on return.
+  if (!document.hidden && auth.currentUser && Date.now() - last >= AUTO_LOCK_MINUTES * 60000) signOut(auth);
+});
+addEventListener("pointerdown", () => cover(false));
+["gesturestart", "gesturechange", "dblclick", "contextmenu", "copy", "cut", "dragstart"].forEach(n =>
+  document.addEventListener(n, e => { if (!e.target.closest?.("input,textarea")) e.preventDefault(); }, { passive: false }));
+addEventListener("wheel", e => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && ["+", "-", "=", "0", "p", "s"].includes(e.key.toLowerCase())) e.preventDefault(); });
+document.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+
+/* ---------- themes (saved on this device only) ---------- */
+const THEMES = { indigo: ["Royal Indigo", "#14163a"], emerald: ["Emerald Ledger", "#062c24"], navy: ["Navy and Gold", "#0b1f3a"], burgundy: ["Burgundy", "#3b0d1e"], graphite: ["Graphite (dark)", "#0e1116"] };
+function setTheme(k) {
+  if (!THEMES[k]) k = "indigo";
+  document.documentElement.dataset.theme = k;
+  $('meta[name="theme-color"]').content = THEMES[k][1];
+  document.querySelectorAll(".theme-pick").forEach(s => s.value = k);
+  try { localStorage.setItem("tf-theme", k); } catch {}
+}
+document.querySelectorAll(".theme-pick").forEach(s => {
+  s.innerHTML = Object.entries(THEMES).map(([k, [name]]) => `<option value="${k}">${name}</option>`).join("");
+  s.addEventListener("change", () => setTheme(s.value));
+});
+let savedTheme; try { savedTheme = localStorage.getItem("tf-theme"); } catch {}
+setTheme(savedTheme);
+</script>
+</body>
+</html>
